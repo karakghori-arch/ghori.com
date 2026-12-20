@@ -141,13 +141,13 @@
       return `<article class="order-card">
         <header class="order-header"><div><strong>${safeText(order.order_reference)}</strong><time>${safeText(displayDate(order.created_at))}</time></div><span class="status status-${status}">${safeText(status)}</span></header>
         <div class="customer"><strong>${safeText(order.customer_name)}</strong><span>${safeText(order.method)}${order.customer_phone ? ` · ${safeText(order.customer_phone)}` : ''}</span></div>
-        ${contactLinks ? `<nav class="customer-contact-actions" aria-label="Contact customer"><a class="secondary-button" href="${safeText(contactLinks.call)}">Call</a><a class="secondary-button" href="${safeText(contactLinks.sms)}" target="_blank" rel="noopener noreferrer">SMS</a><a class="secondary-button" href="${safeText(contactLinks.whatsapp)}" target="_blank" rel="noopener noreferrer">WhatsApp</a></nav>` : '<p class="order-detail">Add a valid customer phone number to enable call and message actions.</p>'}
+        ${contactLinks ? `<nav class="customer-contact-actions" aria-label="Contact customer"><a class="secondary-button" href="${safeText(contactLinks.call)}">Call</a><a class="secondary-button" href="${safeText(contactLinks.sms)}" target="_blank" rel="noopener noreferrer">SMS</a><a class="secondary-button" href="${safeText(contactLinks.whatsapp)}" target="_blank" rel="noopener noreferrer">WhatsApp</a>${status !== 'received' ? `<a class="secondary-button" href="${safeText(contactLinks.statusWhatsapp)}" target="_blank" rel="noopener noreferrer">Prepare status update</a>` : ''}</nav>` : '<p class="order-detail">Add a valid customer phone number to enable call and message actions.</p>'}
         ${contactLinks && order.payment_method === 'benefitpay' && order.payment_status !== 'paid' ? `<p class="order-detail payment-message-note">BenefitPay instructions are not sent automatically. Share verified instructions only after confirming the order. <a href="${safeText(contactLinks.paymentWhatsapp)}" target="_blank" rel="noopener noreferrer">Prepare payment message</a> · <a href="${safeText(contactLinks.paymentSms)}" target="_blank" rel="noopener noreferrer">Prepare SMS</a></p>` : ''}
         <p class="order-detail"><b>Payment:</b> ${safeText(order.payment_method === 'benefitpay' ? 'BenefitPay · manual verification' : 'Cash')} · ${safeText(order.payment_status)}</p>
         ${order.delivery_address ? `<p class="order-detail"><b>Delivery address:</b> ${safeText(order.delivery_address)}</p>` : ''}
         <ul class="items">${itemMarkup}</ul>
         ${order.notes ? `<p class="order-detail"><b>Notes:</b> ${safeText(order.notes)}</p>` : ''}
-        <footer class="order-footer"><strong>${(Number(order.subtotal) / 1000).toFixed(3)} BHD</strong><span>${order.payment_status === 'paid' ? 'Payment received' : `<button class="secondary-button payment-button" type="button" data-order-id="${safeText(order.id)}" data-next-payment-status="paid">Mark payment received</button>`}</span>${status === 'received' && contactLinks ? `<a class="primary-button confirmation-button" href="${safeText(contactLinks.confirmationWhatsapp)}" target="_blank" rel="noopener noreferrer" data-confirm-order="${safeText(order.id)}">Confirm in WhatsApp</a>` : ''}${next ? `<button class="primary-button status-button" type="button" data-order-id="${safeText(order.id)}" data-next-status="${next}">Mark ${safeText(next)}</button>` : '<span class="complete-label">Completed</span>'}</footer>
+        <footer class="order-footer"><strong>${(Number(order.subtotal) / 1000).toFixed(3)} BHD</strong><span>${order.payment_status === 'paid' ? 'Payment received' : `<button class="secondary-button payment-button" type="button" data-order-id="${safeText(order.id)}" data-next-payment-status="paid">Mark payment received</button>`}</span>${status === 'received' && contactLinks ? `<a class="primary-button confirmation-button" href="${safeText(contactLinks.confirmationWhatsapp)}" target="_blank" rel="noopener noreferrer">Confirm in WhatsApp</a>` : ''}${next ? `<button class="primary-button status-button" type="button" data-order-id="${safeText(order.id)}" data-next-status="${next}">Mark ${safeText(next)}</button>` : '<span class="complete-label">Completed</span>'}</footer>
       </article>`;
     }).join('');
   }
@@ -196,19 +196,6 @@
   signoutButton.addEventListener('click', clearSession);
   document.querySelector('#refresh-button').addEventListener('click', () => loadOrders(false));
   orderList.addEventListener('click', async (event) => {
-    const confirmationLink = event.target.closest('[data-confirm-order]');
-    if (confirmationLink) {
-      const id = encodeURIComponent(confirmationLink.dataset.confirmOrder);
-      api(`orders?id=eq.${id}`, {
-        method: 'PATCH',
-        headers: { Prefer: 'return=minimal' },
-        body: JSON.stringify({ status: 'preparing' }),
-      }).then(() => loadOrders(false)).catch((error) => {
-        connectionStatus.textContent = `WhatsApp opened, but status could not be updated: ${error.message}`;
-        connectionStatus.classList.add('notice-error');
-      });
-    }
-
     const paymentButton = event.target.closest('[data-order-id][data-next-payment-status]');
     const button = event.target.closest('[data-order-id][data-next-status]');
     if (!paymentButton && !button) return;

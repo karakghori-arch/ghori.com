@@ -4,6 +4,7 @@
   "private": true,
   "scripts": {
     "build": "node scripts/build.cjs",
+    "test": "node --test",
     "serve": "npx --yes serve build -l 4173"
   }
 }

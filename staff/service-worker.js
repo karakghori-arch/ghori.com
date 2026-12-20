@@ -1,4 +1,4 @@
-const CACHE_NAME = 'karak-ghori-staff-v2';
+const CACHE_NAME = 'karak-ghori-staff-v3';
 const APP_FILES = [
   './',
   './index.html',

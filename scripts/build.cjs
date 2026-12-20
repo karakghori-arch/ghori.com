@@ -3,7 +3,7 @@ const path = require('node:path');
 
 const root = path.resolve(__dirname, '..');
 const output = path.join(root, 'build');
-const excluded = new Set(['.git', '.github', '.vs', 'build', 'dist', 'New folder', 'scripts', 'node_modules']);
+const excluded = new Set(['.git', '.github', '.vs', 'build', 'dist', 'New folder', 'New folder (2)', 'scripts', 'test', 'tests', 'node_modules']);
 
 fs.rmSync(output, { recursive: true, force: true });
 fs.mkdirSync(output, { recursive: true });
