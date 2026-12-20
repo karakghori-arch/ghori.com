@@ -1,0 +1,26 @@
+{
+  "id": "./",
+  "name": "Karak Ghori",
+  "short_name": "Karak Ghori",
+  "description": "Browse the Karak Ghori menu and place an order.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#17120f",
+  "theme_color": "#08090b",
+  "orientation": "any",
+  "icons": [
+    {
+      "src": "assets/karak-ghori-app-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/karak-ghori-app-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

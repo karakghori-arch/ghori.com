@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="720" viewBox="0 0 720 720" role="img" aria-labelledby="title description">
+  <title id="title">Honey cake</title>
+  <desc id="description">A golden layered honey cake with a drizzle of honey and toasted crumbs.</desc>
+  <defs>
+    <linearGradient id="background" x2="0" y2="1">
+      <stop stop-color="#f7e5bf"/>
+      <stop offset="1" stop-color="#b97835"/>
+    </linearGradient>
+    <linearGradient id="cake" x2="0" y2="1">
+      <stop stop-color="#f4d18c"/>
+      <stop offset=".48" stop-color="#d89a50"/>
+      <stop offset="1" stop-color="#a55d2c"/>
+    </linearGradient>
+    <linearGradient id="cream" x2="0" y2="1">
+      <stop stop-color="#fff8e9"/>
+      <stop offset="1" stop-color="#ead8b8"/>
+    </linearGradient>
+    <radialGradient id="glow">
+      <stop stop-color="#fff4d8" stop-opacity=".85"/>
+      <stop offset="1" stop-color="#fff4d8" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="180%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="17"/>
+      <feOffset dy="15"/>
+      <feComponentTransfer><feFuncA type="linear" slope=".28"/></feComponentTransfer>
+      <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect width="720" height="720" rx="42" fill="url(#background)"/>
+  <circle cx="360" cy="290" r="290" fill="url(#glow)"/>
+  <ellipse cx="360" cy="568" rx="245" ry="52" fill="#6b3d20" opacity=".18"/>
+  <g filter="url(#shadow)">
+    <path d="M170 332h380v177c0 26-21 47-47 47H217c-26 0-47-21-47-47z" fill="url(#cake)"/>
+    <path d="M170 388c30-21 55 18 86 0s53 18 84 0 55 18 86 0 53 18 84 0 30 3 40 0v30c-30 20-55-18-86 0s-53-18-84 0-55-18-86 0-53-18-84 0-30-4-40 0z" fill="url(#cream)"/>
+    <path d="M170 467c30-21 55 18 86 0s53 18 84 0 55 18 86 0 53 18 84 0 30 3 40 0v31c0 26-21 47-47 47H217c-26 0-47-21-47-47z" fill="url(#cream)"/>
+    <ellipse cx="360" cy="333" rx="190" ry="57" fill="#f1ca83"/>
+    <ellipse cx="360" cy="326" rx="176" ry="42" fill="#fff5df"/>
+    <path d="M257 303c35-30 64-14 92-26 31-14 64-29 92-2 17 16 21 29 39 36-35 22-69 7-100 19-40 16-77 14-123-27z" fill="#c77c29"/>
+    <path d="M268 298c29 20 57 29 87 18 28-11 58-19 91-8" fill="none" stroke="#f8d876" stroke-linecap="round" stroke-width="14"/>
+    <path d="M220 347c19 29 37 25 48 0m74-26c20 27 38 25 49-3m68 21c21 25 37 21 50-7" fill="none" stroke="#b87736" stroke-linecap="round" stroke-width="12"/>
+  </g>
+  <g fill="#8a512c" opacity=".68">
+    <circle cx="250" cy="379" r="5"/><circle cx="300" cy="370" r="4"/><circle cx="387" cy="379" r="5"/>
+    <circle cx="445" cy="365" r="4"/><circle cx="500" cy="382" r="5"/><circle cx="223" cy="446" r="4"/>
+    <circle cx="338" cy="453" r="5"/><circle cx="415" cy="437" r="4"/><circle cx="478" cy="456" r="5"/>
+    <circle cx="280" cy="518" r="5"/><circle cx="367" cy="527" r="4"/><circle cx="448" cy="510" r="5"/>
+  </g>
+  <g fill="#fff7e6" opacity=".9">
+    <circle cx="229" cy="270" r="5"/><circle cx="484" cy="273" r="6"/><circle cx="520" cy="313" r="4"/>
+    <circle cx="198" cy="303" r="4"/><circle cx="328" cy="255" r="4"/><circle cx="420" cy="243" r="5"/>
+  </g>
+  <text x="360" y="648" fill="#54331e" font-family="Georgia,serif" font-size="26" font-weight="700" letter-spacing="3" text-anchor="middle">HONEY CAKE</text>
+</svg>

@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="720" viewBox="0 0 720 720" role="img" aria-labelledby="title description">
+  <title id="title">Falooda</title>
+  <desc id="description">A chilled layered falooda with fruit, rose jelly, vermicelli, and vanilla ice cream.</desc>
+  <defs>
+    <linearGradient id="background" x2="0" y2="1">
+      <stop stop-color="#f8d9dc"/>
+      <stop offset="1" stop-color="#d693a1"/>
+    </linearGradient>
+    <linearGradient id="glass" x2="0" y2="1">
+      <stop stop-color="#fff" stop-opacity=".83"/>
+      <stop offset=".48" stop-color="#f9f6f0" stop-opacity=".32"/>
+      <stop offset="1" stop-color="#fff" stop-opacity=".74"/>
+    </linearGradient>
+    <linearGradient id="drink" x2="0" y2="1">
+      <stop stop-color="#ffe2e9"/>
+      <stop offset=".32" stop-color="#d8799e"/>
+      <stop offset=".7" stop-color="#a63870"/>
+      <stop offset="1" stop-color="#f4b65f"/>
+    </linearGradient>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="180%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="17"/>
+      <feOffset dy="16"/>
+      <feComponentTransfer><feFuncA type="linear" slope=".24"/></feComponentTransfer>
+      <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <clipPath id="cup">
+      <path d="M216 181h288l-35 405a26 26 0 0 1-26 24H277a26 26 0 0 1-26-24z"/>
+    </clipPath>
+  </defs>
+  <rect width="720" height="720" rx="42" fill="url(#background)"/>
+  <circle cx="365" cy="320" r="290" fill="#fff3e7" opacity=".27"/>
+  <ellipse cx="360" cy="622" rx="176" ry="31" fill="#76354a" opacity=".18"/>
+  <g filter="url(#shadow)">
+    <g clip-path="url(#cup)">
+      <rect x="216" y="181" width="288" height="429" fill="url(#drink)"/>
+      <path d="M212 289c54-21 94 18 143-2s92-12 156 5v41c-63-13-99 4-151 0s-96 15-148 6z" fill="#fff3e7" opacity=".92"/>
+      <path d="M211 363c50 17 89-11 138 2s97 29 163-1v52c-63 25-108-7-161-8s-91 19-144 2z" fill="#7d326c" opacity=".8"/>
+      <path d="M208 438c60-17 100 19 155 2s93-15 153 4v44c-59-10-99 13-153 5s-94 5-158-8z" fill="#f3c9c4"/>
+      <path d="M208 520c55 9 102-15 153 1s100 20 154-2v106H208z" fill="#eead5c"/>
+      <g fill="#e94470">
+        <circle cx="274" cy="310" r="15"/><circle cx="319" cy="315" r="12"/><circle cx="402" cy="322" r="15"/>
+        <circle cx="453" cy="309" r="12"/><circle cx="295" cy="469" r="14"/><circle cx="428" cy="480" r="16"/>
+      </g>
+      <g fill="#fff8ec">
+        <circle cx="346" cy="296" r="6"/><circle cx="369" cy="305" r="5"/><circle cx="381" cy="290" r="5"/>
+        <circle cx="333" cy="459" r="5"/><circle cx="351" cy="468" r="5"/><circle cx="365" cy="455" r="5"/>
+      </g>
+    </g>
+    <path d="M216 181h288l-35 405a26 26 0 0 1-26 24H277a26 26 0 0 1-26-24z" fill="url(#glass)" stroke="#fff" stroke-opacity=".86" stroke-width="8"/>
+    <path d="M267 212l-25 304" fill="none" stroke="#fff" stroke-linecap="round" stroke-opacity=".78" stroke-width="12"/>
+    <path d="M454 224l-18 217" fill="none" stroke="#fff" stroke-linecap="round" stroke-opacity=".4" stroke-width="7"/>
+    <path d="M391 375l32-314" fill="none" stroke="#7f425b" stroke-linecap="round" stroke-width="12"/>
+    <path d="M370 116l66-9" fill="none" stroke="#f8e9eb" stroke-linecap="round" stroke-width="14"/>
+    <ellipse cx="361" cy="199" rx="127" ry="35" fill="#fff1d2" stroke="#e8d4c0" stroke-width="7"/>
+    <circle cx="332" cy="181" r="35" fill="#fff8ea"/>
+    <circle cx="385" cy="170" r="41" fill="#f5daac"/>
+    <circle cx="421" cy="187" r="30" fill="#fff4dd"/>
+    <path d="M296 172c34-20 66 8 95-5s46 8 61 19" fill="none" stroke="#f7d15c" stroke-linecap="round" stroke-width="10"/>
+    <g fill="#d95079">
+      <circle cx="322" cy="159" r="5"/><circle cx="371" cy="146" r="5"/><circle cx="410" cy="164" r="5"/>
+      <circle cx="348" cy="190" r="4"/><circle cx="433" cy="183" r="4"/>
+    </g>
+  </g>
+  <g fill="#fff8ec" opacity=".85">
+    <circle cx="173" cy="270" r="6"/><circle cx="532" cy="281" r="5"/><circle cx="194" cy="402" r="4"/>
+    <circle cx="522" cy="454" r="6"/><circle cx="226" cy="556" r="5"/><circle cx="501" cy="550" r="4"/>
+  </g>
+  <text x="360" y="667" fill="#613447" font-family="Georgia,serif" font-size="29" font-weight="700" letter-spacing="4" text-anchor="middle">FALOODA</text>
+</svg>

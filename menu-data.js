@@ -1,0 +1,217 @@
+(() => {
+    const categories = [
+      { id: "all", label: "All items", ar: "كل الأصناف" },
+      { id: "ghori-special", label: "Ghori specials", ar: "مشروبات غوري الخاصة" },
+      { id: "sandwiches", label: "Sandwiches", ar: "الساندويتشات" },
+      { id: "club-sandwiches", label: "Club sandwiches", ar: "كلوب ساندويتش" },
+      { id: "malgoum", label: "Malgoum", ar: "ملغوم" },
+      { id: "mini-roomi", label: "Mini Roomi", ar: "ميني رومي" },
+      { id: "plates", label: "Plates & kids", ar: "الأطباق والأطفال" },
+      { id: "bakery", label: "Samosas & Chapathi Chef", ar: "السمبوسة والشاباتي" },
+      { id: "karak-hot-beverages", label: "Karak & hot beverages", ar: "الكرك والمشروبات الساخنة" },
+      { id: "hibiscus-tea", label: "Karkadi Hibiscus Tea", ar: "شاي الكركديه" },
+      { id: "fresh-juices", label: "Fresh juices", ar: "العصائر الطازجة" },
+      { id: "pure-juices", label: "Pure juices", ar: "العصائر الطبيعية" },
+      { id: "sarbath", label: "Sarbath", ar: "الشرابات" },
+      { id: "milk-shakes", label: "Milk shakes", ar: "ميلك شيك" },
+      { id: "mojitos", label: "Mojitos", ar: "موهيتو" },
+      { id: "desserts", label: "Desserts", ar: "الحلويات" }
+    ];
+
+    function makeMenuItem(id, name, ar, cat, desc, pricing, priceText = null) {
+      const entries = pricing == null ? [] : typeof pricing === "number"
+        ? [["Regular", pricing]]
+        : Array.isArray(pricing)
+          ? pricing.map((price, index) => [`Option ${index + 1}`, price])
+          : Object.entries(pricing).map(([size, price]) => [{ S: "Small", M: "Medium", L: "Large" }[size] || size, price]);
+      const sandwichCategories = ["sandwiches", "club-sandwiches", "malgoum", "mini-roomi"];
+      const isClubSandwich = cat === "plates" && id.includes("club");
+      const surcharge = sandwichCategories.includes(cat) || isClubSandwich || cat === "karak-hot-beverages" ? 0.100 : 0;
+      return {
+        id, name, ar, cat, desc, priceText,
+        options: entries.map(([label, price]) => ({ label, price: Math.round((price + surcharge) * 1000) }))
+      };
+    }
+
+    const menuItems = [
+      makeMenuItem("karak-tea", "Karak Tea", "شاي كرك", "karak-hot-beverages", "Karak tea.", { Cup: 0.200, "Large cup": 0.300 }),
+      makeMenuItem("karkadi-hibiscus-tea", "Karkadi Hibiscus Tea", "شاي الكركديه", "hibiscus-tea", "Hibiscus tea. 10 oz: BHD 0.500; 12 oz: BHD 0.800; 15 oz: BHD 1.000.", { "10 oz": 0.500, "12 oz": 0.800, "15 oz": 1.000 }),
+      makeMenuItem("hibiscus-passion", "Karkadi Hibiscus Tea · Passion", "شاي الكركديه · باشن فروت", "hibiscus-tea", "Passion-flavoured hibiscus tea. BHD 0.500 flavour surcharge applies to each size.", { "10 oz": 1.000, "12 oz": 1.300, "15 oz": 1.500 }),
+      makeMenuItem("hibiscus-mango", "Karkadi Hibiscus Tea · Mango", "شاي الكركديه · مانجو", "hibiscus-tea", "Mango-flavoured hibiscus tea. BHD 0.500 flavour surcharge applies to each size.", { "10 oz": 1.000, "12 oz": 1.300, "15 oz": 1.500 }),
+      makeMenuItem("hibiscus-orange", "Karkadi Hibiscus Tea · Orange", "شاي الكركديه · برتقال", "hibiscus-tea", "Orange-flavoured hibiscus tea. BHD 0.500 flavour surcharge applies to each size.", { "10 oz": 1.000, "12 oz": 1.300, "15 oz": 1.500 }),
+      makeMenuItem("hibiscus-pineapple", "Karkadi Hibiscus Tea · Pineapple", "شاي الكركديه · أناناس", "hibiscus-tea", "Pineapple-flavoured hibiscus tea. BHD 0.500 flavour surcharge applies to each size.", { "10 oz": 1.000, "12 oz": 1.300, "15 oz": 1.500 }),
+      makeMenuItem("hibiscus-lemon", "Karkadi Hibiscus Tea · Lemon", "شاي الكركديه · ليمون", "hibiscus-tea", "Lemon-flavoured hibiscus tea. BHD 0.500 flavour surcharge applies to each size.", { "10 oz": 1.000, "12 oz": 1.300, "15 oz": 1.500 }),
+      makeMenuItem("hibiscus-blue-lagoon", "Karkadi Hibiscus Tea · Blue Lagoon", "شاي الكركديه · بلو لاغون", "hibiscus-tea", "Blue Lagoon-flavoured hibiscus tea. BHD 0.500 flavour surcharge applies to each size.", { "10 oz": 1.000, "12 oz": 1.300, "15 oz": 1.500 }),
+      makeMenuItem("hibiscus-strawberry", "Karkadi Hibiscus Tea · Strawberry", "شاي الكركديه · فراولة", "hibiscus-tea", "Strawberry-flavoured hibiscus tea. BHD 0.500 flavour surcharge applies to each size.", { "10 oz": 1.000, "12 oz": 1.300, "15 oz": 1.500 }),
+      makeMenuItem("karak-flask-special", "Karak Tea Flask Special", "ترمس كرك مميز", "karak-hot-beverages", "Karak tea served in a flask.", { Flask: 2.700 }),
+      makeMenuItem("ladd-custard-drink", "Ladd Custard Drink", "مشروب لاد بالكاسترد", "karak-hot-beverages", "Chilled custard drink.", { Cup: 0.500, "Large cup": 0.700, Flask: 4.000 }),
+      makeMenuItem("horlicks", "Horlicks", "هورليكس", "karak-hot-beverages", "Hot Horlicks malt drink.", { Cup: 0.500, "Large cup": 0.700, Flask: 4.000 }),
+      makeMenuItem("boost", "Boost", "بوست", "karak-hot-beverages", "Hot Boost malt drink.", { Cup: 0.500, "Large cup": 0.700, Flask: 4.000 }),
+      makeMenuItem("arabic-coffee", "Arabic Coffee", "قهوة عربية", "karak-hot-beverages", "Traditional Arabic coffee.", { Cup: 0.500, "Large cup": 0.700, Flask: 4.000 }),
+      makeMenuItem("turkish-coffee", "Turkish Coffee", "قهوة تركية", "karak-hot-beverages", "Traditional Turkish coffee.", { Cup: 0.500, "Large cup": 0.700, Flask: 4.000 }),
+      makeMenuItem("cappuccino", "Cappuccino", "كابتشينو", "karak-hot-beverages", "Cappuccino.", { Cup: 0.500, "Large cup": 0.700, Flask: 4.000 }),
+      makeMenuItem("hot-chocolate", "Hot Chocolate", "شوكولاتة ساخنة", "karak-hot-beverages", "Hot chocolate.", { Cup: 0.500, "Large cup": 0.700, Flask: 4.000 }),
+      makeMenuItem("zaatar-drink", "Zaatar Drink", "شراب الزعتر", "karak-hot-beverages", "Warm zaatar drink.", { Cup: 0.500, "Large cup": 0.700, Flask: 4.000 }),
+      makeMenuItem("turmeric-milk", "Turmeric Milk", "حليب بالكركم", "karak-hot-beverages", "Warm turmeric milk.", { Cup: 0.500, "Large cup": 0.700, Flask: 4.000 }),
+      makeMenuItem("saffron-milk", "Saffron Milk", "حليب بالزعفران", "karak-hot-beverages", "Warm saffron milk.", { Cup: 0.500, "Large cup": 0.700, Flask: 4.000 }),
+      makeMenuItem("saffron-karak", "Saffron Karak", "كرك بالزعفران", "karak-hot-beverages", "Karak tea with saffron.", { Cup: 0.500, "Large cup": 0.700, Flask: 4.000 }),
+
+      makeMenuItem("fresh-orange", "Orange", "برتقال", "fresh-juices", "Fresh orange juice.", { S: 0.400, M: 0.600, L: 0.800 }),
+      makeMenuItem("fresh-banana", "Banana", "موز", "fresh-juices", "Fresh banana juice.", { S: 0.400, M: 0.600, L: 0.800 }),
+      makeMenuItem("fresh-lemon", "Lemon", "ليمون", "fresh-juices", "Fresh lemon juice.", { S: 0.400, M: 0.600, L: 0.800 }),
+      makeMenuItem("fresh-lemon-mint", "Lemon Mint", "ليمون بالنعناع", "fresh-juices", "Lemon blended with fresh mint.", { S: 0.500, M: 0.700, L: 0.900 }),
+      makeMenuItem("fresh-mango", "Mango", "مانجو", "fresh-juices", "Fresh mango juice.", { S: 0.500, M: 0.700, L: 1.000 }),
+      makeMenuItem("fresh-avocado", "Avocado", "أفوكادو", "fresh-juices", "Fresh avocado juice.", { S: 0.600, M: 0.800, L: 1.000 }),
+      makeMenuItem("fresh-chikoo", "Chikoo", "شيكو", "fresh-juices", "Fresh chikoo juice.", { S: 0.600, M: 0.800, L: 1.000 }),
+      makeMenuItem("fresh-strawberry", "Strawberry", "فراولة", "fresh-juices", "Fresh strawberry juice.", { S: 0.500, M: 0.700, L: 1.000 }),
+      makeMenuItem("fresh-pineapple", "Pineapple", "أناناس", "fresh-juices", "Fresh pineapple juice.", { S: 0.500, M: 0.700, L: 1.000 }),
+      makeMenuItem("fresh-guava", "Guava", "جوافة", "fresh-juices", "Fresh guava juice.", { S: 0.500, M: 0.700, L: 1.000 }),
+      makeMenuItem("fresh-sweet-melon", "Sweet Melon", "شمام", "fresh-juices", "Fresh sweet melon juice.", { S: 0.500, M: 0.700, L: 1.000 }),
+      makeMenuItem("fresh-apple", "Apple", "تفاح", "fresh-juices", "Fresh apple juice.", { S: 0.500, M: 0.700, L: 1.000 }),
+      makeMenuItem("fresh-grape", "Grape", "عنب", "fresh-juices", "Fresh grape juice.", { S: 0.500, M: 0.700, L: 1.000 }),
+      makeMenuItem("fresh-pomegranate", "Pomegranate", "رمان", "fresh-juices", "Fresh pomegranate juice.", { S: 0.500, M: 0.700, L: 1.000 }),
+      makeMenuItem("fresh-kiwi", "Kiwi", "كيوي", "fresh-juices", "Fresh kiwi juice.", { S: 0.500, M: 0.700, L: 1.000 }),
+      makeMenuItem("fresh-papaya", "Papaya", "بابايا", "fresh-juices", "Fresh papaya juice.", { S: 0.500, M: 0.700, L: 1.000 }),
+      makeMenuItem("fresh-watermelon", "Watermelon", "بطيخ", "fresh-juices", "Fresh watermelon juice.", { S: 0.500, M: 0.700, L: 1.000 }),
+      makeMenuItem("fresh-lemon-soda", "Lemon Soda", "ليمون صودا", "fresh-juices", "Lemon soda.", { S: 0.500, M: 0.800, L: 1.000 }),
+      makeMenuItem("fresh-juice-family-combo", "Family Juice Combo · 4 juices", "كومبو عصائر عائلي · ٤ عصائر", "fresh-juices", "Choose any 4 juices from Fresh Juices.", { Combo: 5.000 }),
+
+      makeMenuItem("pure-orange", "Pure Orange Juice", "عصير برتقال نقي", "pure-juices", "Pure orange juice.", { S: 0.800, M: 1.000, L: 1.200 }),
+      makeMenuItem("pure-carrot", "Pure Carrot Juice", "عصير جزر نقي", "pure-juices", "Pure carrot juice.", { S: 0.800, M: 1.000, L: 1.200 }),
+      makeMenuItem("pure-pineapple", "Pure Pineapple Juice", "عصير أناناس نقي", "pure-juices", "Pure pineapple juice.", [1.500, 2.000]),
+      makeMenuItem("pure-apple", "Pure Apple Juice", "عصير تفاح نقي", "pure-juices", "Pure apple juice.", [1.500, 2.000]),
+
+      makeMenuItem("sarbath-lemon", "Lemon Sarbath", "شراب ليمون", "sarbath", "Chilled lemon sarbath.", { S: 0.400, M: 0.600, L: 0.800 }),
+      makeMenuItem("sarbath-banana", "Banana Sarbath", "شراب موز", "sarbath", "Chilled banana sarbath.", { S: 0.400, M: 0.600, L: 0.800 }),
+      makeMenuItem("sarbath-mango", "Mango Sarbath", "شراب مانجو", "sarbath", "Chilled mango sarbath.", { S: 0.400, M: 0.600, L: 0.800 }),
+      makeMenuItem("sarbath-milk", "Milk Sarbath", "شراب حليب", "sarbath", "Chilled milk sarbath.", { S: 0.700, M: 0.900, L: 1.000 }),
+      makeMenuItem("sarbath-passion", "Passion Fruit Sarbath", "شراب باشن فروت", "sarbath", "Chilled passion fruit sarbath.", { S: 0.600, M: 0.800, L: 1.000 }),
+      makeMenuItem("sarbath-nannari", "Nannari Sarbath", "شراب ناناري", "sarbath", "Chilled Nannari sarbath.", { S: 0.600, M: 0.800, L: 1.000 }),
+
+      makeMenuItem("falooda", "Falooda", "فالودة", "desserts", "Layered chilled falooda with fruit, jelly, vermicelli, and ice cream. Choose a size.", { S: 1.200, M: 1.500, L: 1.800 }),
+      makeMenuItem("ice-cream-chocolate", "Chocolate Ice Cream", "آيس كريم شوكولاتة", "desserts", "Chocolate ice cream blended with fruit.", { S: 0.800, M: 1.000, L: 1.200 }),
+      makeMenuItem("ice-cream-banana", "Banana Ice Cream", "آيس كريم موز", "desserts", "Banana ice cream blended with fruit.", { S: 0.800, M: 1.000, L: 1.200 }),
+      makeMenuItem("ice-cream-mango", "Mango Ice Cream", "آيس كريم مانجو", "desserts", "Mango ice cream blended with fruit.", { S: 0.700, M: 0.900, L: 1.200 }),
+      makeMenuItem("ice-cream-apple", "Apple Ice Cream", "آيس كريم تفاح", "desserts", "Apple ice cream blended with fruit.", { S: 0.700, M: 0.900, L: 1.200 }),
+      makeMenuItem("ice-cream-strawberry", "Strawberry Ice Cream", "آيس كريم فراولة", "desserts", "Strawberry ice cream blended with fruit.", { S: 0.800, M: 1.000, L: 1.200 }),
+      makeMenuItem("ice-cream-avocado", "Avocado Ice Cream", "آيس كريم أفوكادو", "desserts", "Avocado ice cream blended with fruit.", { S: 0.800, M: 1.000, L: 1.200 }),
+
+      makeMenuItem("shake-vanilla", "Vanilla Milk Shake", "ميلك شيك فانيلا", "milk-shakes", "Vanilla milk shake.", { S: 0.700, M: 0.900, L: 1.200 }),
+      makeMenuItem("shake-mango", "Mango Milk Shake", "ميلك شيك مانجو", "milk-shakes", "Mango milk shake.", { S: 0.700, M: 0.900, L: 1.200 }),
+      makeMenuItem("shake-strawberry", "Strawberry Milk Shake", "ميلك شيك فراولة", "milk-shakes", "Strawberry milk shake.", { S: 0.700, M: 0.900, L: 1.200 }),
+      makeMenuItem("shake-pistachio", "Pistachio Milk Shake", "ميلك شيك فستق", "milk-shakes", "Pistachio milk shake.", { S: 1.000, M: 1.200, L: 1.500 }),
+      makeMenuItem("shake-chocolate", "Chocolate Milk Shake", "ميلك شيك شوكولاتة", "milk-shakes", "Chocolate milk shake.", { S: 0.800, M: 0.900, L: 1.200 }),
+      makeMenuItem("shake-avocado", "Avocado Milk Shake", "ميلك شيك أفوكادو", "milk-shakes", "Avocado milk shake.", { S: 0.800, M: 1.000, L: 1.200 }),
+      makeMenuItem("shake-oreo", "Oreo Milk Shake", "ميلك شيك أوريو", "milk-shakes", "Oreo milk shake.", { S: 0.800, M: 1.000, L: 1.200 }),
+
+      makeMenuItem("mojito-classic", "Classic Mojito", "موهيتو كلاسيك", "mojitos", "Classic mojito.", { "Size 1": 1.000, "Size 2": 1.500, "Red Bull · Size 1": 2.000, "Red Bull · Size 2": 2.500 }),
+      makeMenuItem("mojito-blue", "Blue Mojito", "موهيتو أزرق", "mojitos", "Blue mojito.", { "Size 1": 1.000, "Size 2": 1.500, "Red Bull · Size 1": 2.000, "Red Bull · Size 2": 2.500 }),
+      makeMenuItem("mojito-lemon", "Lemon Mojito", "موهيتو ليمون", "mojitos", "Lemon mojito.", { "Size 1": 1.000, "Size 2": 1.500, "Red Bull · Size 1": 2.000, "Red Bull · Size 2": 2.500 }),
+      makeMenuItem("mojito-strawberry", "Strawberry Mojito", "موهيتو فراولة", "mojitos", "Strawberry mojito.", { "Size 1": 1.000, "Size 2": 1.500, "Red Bull · Size 1": 2.000, "Red Bull · Size 2": 2.500 }),
+      makeMenuItem("mojito-mango", "Mango Mojito", "موهيتو مانجو", "mojitos", "Mango mojito.", { "Size 1": 1.000, "Size 2": 1.500, "Red Bull · Size 1": 2.000, "Red Bull · Size 2": 2.500 }),
+      makeMenuItem("mojito-passion", "Passion Mojito", "موهيتو باشن فروت", "mojitos", "Passion fruit mojito.", { "Size 1": 1.000, "Size 2": 1.500, "Red Bull · Size 1": 2.000, "Red Bull · Size 2": 2.500 }),
+
+      makeMenuItem("ghori-kabab", "Ghori Kabab", "كباب غوري", "ghori-special", "Ghori Kabab pre-order. Minimum 25 pieces, BHD 1.000; BHD 0.200 per extra piece.", { "25 pieces": 1.000 }),
+      makeMenuItem("ghori-chicken-kabab", "Ghori Chicken Kabab", "كباب غوري بالدجاج", "ghori-special", "Ghori Chicken Kabab pre-order. Minimum 15 pieces, BHD 1.000; BHD 0.200 per extra piece.", { "15 pieces": 1.000 }),
+      makeMenuItem("ghori-labnani", "Labnani Ghori", "لبناني غوري", "ghori-special", "Ghori Labnani special.", { S: 0.800, M: 1.000, L: 1.200 }),
+      makeMenuItem("ghori-kuwaiti", "Kuwaiti", "كويتي", "ghori-special", "Kuwaiti special drink.", { S: 0.800, M: 1.000, L: 1.200 }),
+      makeMenuItem("ghori-mango-pieces", "Mango Juice with Pieces", "عصير مانجو مع قطع", "ghori-special", "Mango juice with fruit pieces.", { S: 0.900, M: 1.100, L: 1.300 }),
+      makeMenuItem("ghori-jaktakeen", "Jaktakeen", "جثاكين", "ghori-special", "Ghori Jaktakeen special.", { S: 0.800, M: 1.000, L: 1.200 }),
+      makeMenuItem("ghori-avocado-pulp", "Avocado Pulp", "لب أفوكادو", "ghori-special", "Avocado pulp special.", { S: 0.800, M: 1.000, L: 1.200 }),
+      makeMenuItem("ghori-tabakath", "Tabakath", "طبقات", "ghori-special", "Layered Ghori special.", { S: 0.800, M: 1.000, L: 1.200 }),
+      makeMenuItem("ghori-abood", "Abood", "عبود", "ghori-special", "Ghori Abood special.", { S: 1.000, M: 1.200, L: 1.500 }),
+      makeMenuItem("ghori-avocado", "Avocado Ghori", "أفوكادو غوري", "ghori-special", "Ghori avocado special.", { S: 1.000, M: 1.200, L: 1.500 }),
+      makeMenuItem("ghori-mango", "Mango Ghori", "مانجو غوري", "ghori-special", "Ghori mango special.", { S: 1.000, M: 1.200, L: 1.500 }),
+      makeMenuItem("avil-milk", "Avil Milk", "أفيل ميلك", "ghori-special", "Avil milk drink.", { S: 0.600, M: 0.800, L: 1.000 }),
+
+      makeMenuItem("boil-egg", "Boiled Egg", "بيض مسلوق", "sandwiches", "Boiled egg.", 0.250),
+      makeMenuItem("egg-sandwich", "Egg Sandwich", "ساندويتش بيض", "sandwiches", "Egg sandwich.", 0.250),
+      makeMenuItem("chicken-nuggets-sandwich", "Chicken Nuggets", "قطع دجاج", "sandwiches", "Chicken nuggets.", 0.250),
+      makeMenuItem("sausage-sandwich", "Sausage", "سجق", "sandwiches", "Sausage sandwich.", [0.250, 0.300]),
+      makeMenuItem("thamiya-sandwich", "Thamiya", "طعمية", "sandwiches", "Thamiya sandwich.", [0.250, 0.300]),
+      makeMenuItem("liver-sandwich", "Liver", "كبدة", "sandwiches", "Liver sandwich.", [0.300, 0.350]),
+      makeMenuItem("egg-tomato-sandwich", "Egg Tomato", "بيض بالطماطم", "sandwiches", "Egg and tomato sandwich.", [0.300, 0.350]),
+      makeMenuItem("chicken-burger", "Ghori Chicken Burger", "برجر غوري بالدجاج", "sandwiches", "Ghori chicken burger, made fresh to order.", 0.450),
+      makeMenuItem("beef-burger", "Ghori Beef Burger", "برجر غوري باللحم", "sandwiches", "Ghori beef burger, made fresh to order.", 0.450),
+      makeMenuItem("chicken-fillet-sandwich", "Chicken Fillet", "فيليه دجاج", "sandwiches", "Chicken fillet sandwich.", [0.400, 0.450]),
+      makeMenuItem("chicken-mince-sandwich", "Chicken Mince", "مفروم دجاج", "sandwiches", "Chicken mince sandwich.", [0.400, 0.450]),
+      makeMenuItem("beef-fillet-zinger", "Beef Fillet Zinger", "زنجر فيليه لحم", "sandwiches", "Beef fillet zinger sandwich.", [0.400, 0.450, 0.650]),
+      makeMenuItem("sausage-zinger", "Sausage Zinger", "زنجر سجق", "sandwiches", "Sausage zinger sandwich.", [0.400, 0.450, 0.650]),
+      makeMenuItem("chicken-burger-box", "Ghori Chicken Burger Box", "بوكس برجر غوري بالدجاج", "sandwiches", "Ghori chicken burger box.", 0.650),
+      makeMenuItem("beef-burger-box", "Ghori Beef Burger Box", "بوكس برجر غوري باللحم", "sandwiches", "Ghori beef burger box.", 0.650),
+
+      makeMenuItem("club-egg", "Egg Club Sandwich", "ساندويتش كلوب بيض", "club-sandwiches", "Egg club sandwich.", { "Size 1": 0.700, "Size 2": 1.000, "Size 3": 1.500 }),
+      makeMenuItem("club-chicken", "Chicken Club Sandwich", "ساندويتش كلوب دجاج", "club-sandwiches", "Chicken club sandwich.", { "Size 1": 1.000, "Size 2": 1.500 }),
+      makeMenuItem("club-beef", "Beef Club Sandwich", "ساندويتش كلوب لحم", "club-sandwiches", "Beef club sandwich.", { "Size 1": 1.000, "Size 2": 1.500, "Size 3": 2.000 }),
+
+      makeMenuItem("malgoum-egg", "Egg Malgoum", "ملغوم بيض", "malgoum", "Egg malgoum.", 0.300),
+      makeMenuItem("malgoum-chips-oman", "Chips Oman Malgoum", "ملغوم شيبس عمان", "malgoum", "Malgoum with Chips Oman.", 0.300),
+      makeMenuItem("malgoum-sunshine", "Sunshine Malgoum", "ملغوم صنشاين", "malgoum", "Sunshine malgoum.", [0.300, 0.350]),
+      makeMenuItem("malgoum-zinger", "Zinger Malgoum", "ملغوم زنجر", "malgoum", "Zinger malgoum.", [0.600, 0.650]),
+      makeMenuItem("malgoum-nuggets", "Nuggets Malgoum", "ملغوم ناجتس", "malgoum", "Nuggets malgoum.", 0.500),
+      makeMenuItem("malgoum-fillet", "Fillet Malgoum", "ملغوم فيليه", "malgoum", "Fillet malgoum.", 0.500),
+      makeMenuItem("malgoum-samosa", "Samosa Malgoum", "ملغوم سمبوسة", "malgoum", "Samosa malgoum.", 0.150),
+      makeMenuItem("malgoum-nutella-cheese", "Nutella Cheese Malgoum", "ملغوم نوتيلا وجبن", "malgoum", "Malgoum with Nutella and cheese.", 0.300),
+      makeMenuItem("malgoum-nutella", "Nutella Malgoum", "ملغوم نوتيلا", "malgoum", "Malgoum with Nutella.", 0.300),
+      makeMenuItem("malgoum-banana-nutella", "Banana Nutella Malgoum", "ملغوم نوتيلا وموز", "malgoum", "Malgoum with banana and Nutella.", 0.400),
+      makeMenuItem("malgoum-honey", "Honey Malgoum", "ملغوم عسل", "malgoum", "Malgoum with honey.", 0.350),
+
+      makeMenuItem("roomi-egg", "Egg Mini Roomi", "ميني رومي بيض", "mini-roomi", "Mini Roomi with egg.", 0.300),
+      makeMenuItem("roomi-sausage", "Sausage Mini Roomi", "ميني رومي سجق", "mini-roomi", "Mini Roomi with sausage.", [0.300, 0.350]),
+      makeMenuItem("roomi-zinger", "Zinger Mini Roomi", "ميني رومي زنجر", "mini-roomi", "Mini Roomi with zinger.", [0.600, 0.650]),
+      makeMenuItem("roomi-nuggets", "Nuggets Mini Roomi", "ميني رومي ناجتس", "mini-roomi", "Mini Roomi with nuggets.", [0.450, 0.500]),
+      makeMenuItem("roomi-fillet", "Fillet Mini Roomi", "ميني رومي فيليه", "mini-roomi", "Mini Roomi with fillet.", 0.500),
+      makeMenuItem("roomi-samosa", "Samosa Mini Roomi", "ميني رومي سمبوسة", "mini-roomi", "Mini Roomi with samosa.", 0.150),
+      makeMenuItem("roomi-cheese", "Cheese Mini Roomi", "ميني رومي مع جبن", "mini-roomi", "Mini Roomi with cheese.", 0.300),
+      makeMenuItem("roomi-nutella", "Nutella Mini Roomi", "ميني رومي نوتيلا", "mini-roomi", "Mini Roomi with Nutella.", 0.300),
+      makeMenuItem("roomi-banana-nutella", "Banana Nutella Mini Roomi", "ميني رومي نوتيلا وموز", "mini-roomi", "Mini Roomi with banana and Nutella.", 0.400),
+      makeMenuItem("roomi-honey-cheese", "Honey Cheese Mini Roomi", "ميني رومي عسل وجبن", "mini-roomi", "Mini Roomi with honey and cheese.", 0.300),
+
+      makeMenuItem("zinger-chicken", "Zinger Chicken", "دجاج زنجر", "plates", "Zinger chicken.", 0.600),
+      makeMenuItem("zinger-box", "Zinger Box", "بوكس زنجر", "plates", "Zinger chicken box.", 1.000),
+      makeMenuItem("club-sandwich-plate", "Club Sandwich", "ساندويتش كلوب", "plates", "Club sandwich.", 1.000),
+      makeMenuItem("chicken-mayonnaise", "Chicken Mayonnaise", "دجاج بالمايونيز", "plates", "Chicken mayonnaise plate.", [0.400, 0.600]),
+      makeMenuItem("fillet-chicken-plate", "Fillet Chicken", "فيليه دجاج", "plates", "Chicken fillet plate.", [0.400, 0.600]),
+      makeMenuItem("nuggets-plate", "Nuggets Plate", "طبق ناجتس", "plates", "Nuggets plate.", [0.600, 1.000]),
+      makeMenuItem("sausage-plate", "Sausage Plate", "طبق سجق", "plates", "Sausage plate.", [0.600, 1.000]),
+      makeMenuItem("family-club-chicken", "Family Club Chicken", "كلوب عائلي دجاج", "plates", "Family chicken club.", [1.500, 2.000]),
+      makeMenuItem("family-club-beef", "Family Club Beef", "كلوب عائلي لحم", "plates", "Family beef club.", [1.500, 2.000]),
+      makeMenuItem("fries-box", "Fries Box", "بوكس بطاطس", "plates", "Fries box.", [0.500, 1.000]),
+      makeMenuItem("potato-balls", "Potato Balls", "كرات بطاطس", "plates", "Crispy potato balls.", [0.500, 1.000]),
+      makeMenuItem("falafill", "Falafel", "فلافل", "plates", "Falafel.", [0.500, 1.000]),
+      makeMenuItem("zinger-plate", "Zinger Plate", "طبق زنجر", "plates", "Zinger plate.", 2.000),
+      makeMenuItem("ghori-mix-plate", "Ghori Mix Plate", "طبق مكس غوري", "plates", "Ghori mixed plate.", 2.000),
+      makeMenuItem("kids-nuggets", "Kids Nuggets", "ناجتس أطفال", "plates", "Kids nuggets.", [0.600, 1.000]),
+      makeMenuItem("kids-fries", "Kids Potato Fries", "بطاطس أطفال", "plates", "Kids potato fries.", { Regular: 0.500, "Loaded Fries": 1.000 }),
+
+      makeMenuItem("samosa-vegetable-pack", "Vegetable Samosas · 40 pcs", "سمبوسة خضار · ٤٠ قطعة", "bakery", "Freshly made vegetable samosas, pack of 40.", 1.000),
+      makeMenuItem("samosa-cheese-pack", "Cheese Samosas · 30 pcs", "سمبوسة جبن · ٣٠ قطعة", "bakery", "Freshly made cheese samosas, pack of 30.", 1.000),
+      makeMenuItem("samosa-corn-pack", "Corn Samosas · 30 pcs", "سمبوسة ذرة · ٣٠ قطعة", "bakery", "Freshly made corn samosas, pack of 30.", 1.000),
+      makeMenuItem("samosa-chicken-pack", "Chicken Samosas · 30 pcs", "سمبوسة دجاج · ٣٠ قطعة", "bakery", "Freshly made chicken samosas, pack of 30.", 1.000),
+      makeMenuItem("samosa-combo", "Samosa Combo · 3 pcs", "تشكيلة سمبوسة · ٣ قطع", "bakery", "Samosa combo, three pieces.", 1.500),
+      makeMenuItem("aloo-ball-pack", "Potato Balls · 40 pcs", "كرات بطاطس · ٤٠ قطعة", "bakery", "Freshly made potato balls, pack of 40.", 1.000),
+      makeMenuItem("chapathy-pack", "Chapathi · 30 pcs", "شاباتي · ٣٠ قطعة", "bakery", "Freshly made chapathi, pack of 30.", 1.000),
+      makeMenuItem("poori-pack", "Poori · 30 pcs", "بوري · ٣٠ قطعة", "bakery", "Freshly made poori, pack of 30.", 1.000),
+      {
+        ...makeMenuItem(
+          "ramadan-frozen-samosa-packs",
+          "Ramadan Frozen Samosa Packs",
+          "عبوات السمبوسة المجمدة لرمضان",
+          "bakery",
+          "Frozen samosa packs for Ramadan gatherings, available by pre-order. Prices match the existing menu.",
+          {
+            "Vegetable Samosas · 40 pcs": 1.000,
+            "Cheese Samosas · 30 pcs": 1.000,
+            "Corn Samosas · 30 pcs": 1.000,
+            "Chicken Samosas · 30 pcs": 1.000,
+            "Samosa Combo · 3 pcs": 1.500,
+          }
+        ),
+        badge: "KSA customers welcome · Pre-order",
+      },
+      makeMenuItem("honey-cake", "Honey Cake", "كيكة العسل", "desserts", "Honey cake. BHD 1.000 per piece. Birthday cakes and larger sizes are available by request; contact us to discuss a custom order.", 1.000),
+    ];
+  const data = { categories, menuItems };
+  if (typeof module !== 'undefined' && module.exports) module.exports = data;
+  if (typeof window !== 'undefined') window.KarakGhoriMenuData = data;
+})();

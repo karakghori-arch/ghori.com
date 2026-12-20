@@ -1,11 +1,13 @@
-<div align="center">
+# Karak Ghori
 
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
+Customer menu, online order requests, and a staff order desk for Karak Ghori.
 
-  <h1>Built with AI Studio</h2>
+## Build and preview
 
-  <p>The fastest path from prompt to production with Gemini.</p>
+- Run `npm run build` to generate the static site in `build/`.
+- Serve `build/` with any static web host. The customer app is at `/` and the staff desk is at `/staff/`.
+- GitHub Actions deploys the site to GitHub Pages when changes are pushed to `main`.
 
-  <a href="https://aistudio.google.com/apps">Start building</a>
+## Online order setup
 
-</div>
+The browser app sends order requests to the Supabase REST API configured in `cloud-config.js`. Configure it with the correct Supabase project URL and a public publishable/anon key, and apply the required orders schema and access policies. Never put a Supabase service-role key in client-side code. Staff accounts must be provisioned and authorized in the staff membership table.

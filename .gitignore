@@ -1,0 +1,8 @@
+.vs/
+build/
+dist/
+New folder/
+New folder (2)/
+node_modules/
+*.log
+assets/restaurant-media/*.MOV

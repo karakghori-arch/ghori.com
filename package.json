@@ -1,0 +1,9 @@
+{
+  "name": "karak-ghori-ordering-app",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "build": "node scripts/build.cjs",
+    "serve": "npx --yes serve build -l 4173"
+  }
+}

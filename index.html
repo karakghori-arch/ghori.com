@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self' https://*.supabase.co;">
+  <meta name="theme-color" content="#08090b">
+  <meta name="description" content="Browse the Karak Ghori menu and order tea, bites, and more.">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Karak Ghori">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="assets/karak-ghori-app-192.png" type="image/png">
+  <link rel="apple-touch-icon" href="assets/karak-ghori-app-180.png">
+  <title>Karak Ghori</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="workflow.css">
+  <script defer src="menu-data.js"></script>
+  <script defer src="menu-image-data.js"></script>
+  <script defer src="catalog.js"></script>
+  <script defer src="i18n.js"></script>
+  <script defer src="order.js"></script>
+  <script defer src="staff-orders.js"></script>
+  <script defer src="cloud-config.js"></script>
+  <script defer src="cloud-orders.js"></script>
+  <script defer src="renderer-app.js"></script>
+  <script defer src="brand-reveal.js"></script>
+  <script defer src="pwa.js"></script>
+</head>
+<body>
+  <div class="brand-reveal" id="brand-reveal" aria-label="Karak Ghori brand reveal">
+    <video class="brand-reveal-video" autoplay muted playsinline preload="auto" poster="assets/restaurant-media/ramadan-samosa-ksa-hero.webp" aria-hidden="true">
+      <source src="assets/restaurant-media/snack-pack-promo-web.mp4" type="video/mp4">
+    </video>
+    <div class="brand-reveal-shade" aria-hidden="true"></div>
+    <div class="brand-reveal-stage">
+      <div class="brand-reveal-emblem">
+        <img src="assets/karak-ghori-emblem-cropped.png" alt="Karak Ghori emblem">
+      </div>
+      <p class="brand-reveal-wordmark">KARAK <span>GHORI</span></p>
+      <p class="brand-reveal-tagline">Tea · bites · good times</p>
+      <p class="brand-reveal-offer">Ramadan Kareem · Frozen Samosa Packs · KSA customers welcome</p>
+    </div>
+    <button class="brand-reveal-skip" id="brand-reveal-skip" type="button">Skip intro</button>
+  </div>
+  <div class="app-shell">
+    <header class="topbar">
+      <button class="brand" data-tab="ghori" aria-label="Go to Karak Ghori home">
+        <span class="brand-mark"><img src="assets/karak-ghori-mark.png" alt=""></span>
+        <span class="brand-name">KARAK <b>GHORI</b><small>TEA · BITES · GOOD TIMES</small></span>
+      </button>
+      <nav class="main-nav" aria-label="Main navigation">
+        <button class="nav-button" data-tab="home">Home</button>
+        <button class="nav-button active" data-tab="ghori">Karak Ghori</button>
+        <button class="nav-button" data-tab="menu">Menu</button>
+        <button class="nav-button cart-nav" data-tab="cart">Cart <span id="cart-count" class="count-badge hidden">0</span></button>
+      </nav>
+      <button class="language-toggle" data-action="language" aria-label="Change language">عربي</button>
+      <button class="search-shortcut" data-tab="search" aria-label="Search menu"><span>⌕</span><kbd>Search</kbd></button>
+    </header>
+    <main id="app-main" tabindex="-1"></main>
+    <footer class="app-footer"><span id="footer-made-fresh">Made fresh, served with warmth.</span><span class="footer-legal"><a href="privacy-policy.html" id="privacy-link">Privacy policy</a> · <a href="terms-conditions.html" id="terms-link">Terms &amp; conditions</a></span><span id="footer-price-label">Menu prices · BHD</span></footer>
+  </div>
+  <div id="modal-root"></div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
