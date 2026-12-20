@@ -1,0 +1,108 @@
+name: Follow up ghori.com domain setup
+
+on:
+  schedule:
+    - cron: '47 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+jobs:
+  configure-domain:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+    steps:
+      - name: Check domain ownership and DNS routing
+        id: dns
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          txt_name="_github-pages-challenge-karakghori-arch.ghori.com"
+          txt_records="$(dig +short TXT "$txt_name" | tr -d '"')"
+          if [ -z "$txt_records" ]; then
+            echo "The GitHub ownership TXT record is not visible yet. No domain changes were made." >> "$GITHUB_STEP_SUMMARY"
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+
+          actual_ips="$(dig +short A ghori.com | sort -u)"
+          expected_ips="$(printf '%s\n' 185.199.108.153 185.199.109.153 185.199.110.153 185.199.111.153 | sort -u)"
+          if [ "$actual_ips" != "$expected_ips" ]; then
+            echo "The ownership TXT record is present, but ghori.com A records are not yet set to all four GitHub Pages addresses. No domain changes were made." >> "$GITHUB_STEP_SUMMARY"
+            echo "Observed A records:" >> "$GITHUB_STEP_SUMMARY"
+            printf '%s\n' "$actual_ips" >> "$GITHUB_STEP_SUMMARY"
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+
+          current_domain="$(curl --fail --silent --show-error \
+            --header "Accept: application/vnd.github+json" \
+            --header "Authorization: Bearer ${GH_TOKEN}" \
+            --header "X-GitHub-Api-Version: 2022-11-28" \
+            "https://api.github.com/repos/${GITHUB_REPOSITORY}/pages" | jq -r '.cname // empty')"
+          if [ "$current_domain" = "ghori.com" ]; then
+            echo "ghori.com is already configured. No further changes are needed." >> "$GITHUB_STEP_SUMMARY"
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+
+          echo "Both ownership and routing DNS checks passed; Pages can be configured." >> "$GITHUB_STEP_SUMMARY"
+          echo "ready=true" >> "$GITHUB_OUTPUT"
+
+      - name: Set GitHub Pages custom domain
+        if: steps.dns.outputs.ready == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          curl --fail-with-body --silent --show-error \
+            --request PUT \
+            --header "Accept: application/vnd.github+json" \
+            --header "Authorization: Bearer ${GH_TOKEN}" \
+            --header "X-GitHub-Api-Version: 2022-11-28" \
+            --header "Content-Type: application/json" \
+            --data '{"cname":"ghori.com","build_type":"workflow"}' \
+            "https://api.github.com/repos/${GITHUB_REPOSITORY}/pages"
+
+      - name: Save custom domain in the repository
+        if: steps.dns.outputs.ready == 'true'
+        run: |
+          printf 'ghori.com\n' > CNAME
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add CNAME
+          if ! git diff --cached --quiet; then
+            git commit -m 'Configure ghori.com custom domain'
+            git push origin HEAD:main
+          fi
+
+      - name: Set up Node
+        if: steps.dns.outputs.ready == 'true'
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Build site with custom domain
+        if: steps.dns.outputs.ready == 'true'
+        run: |
+          npm run build
+          printf 'ghori.com\n' > build/CNAME
+
+      - name: Configure Pages
+        if: steps.dns.outputs.ready == 'true'
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact
+        if: steps.dns.outputs.ready == 'true'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: build
+
+      - name: Deploy to GitHub Pages
+        if: steps.dns.outputs.ready == 'true'
+        uses: actions/deploy-pages@v4
