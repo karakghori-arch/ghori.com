@@ -31,18 +31,35 @@ jobs:
           txt_name="_github-pages-challenge-karakghori-arch.ghori.com"
           expected_txt_value="bf5397a33818c60084dec7dfdcb669"
           txt_records="$(dig +short TXT "$txt_name" | tr -d '"')"
-          if ! printf '%s\n' "$txt_records" | grep -Fxq "$expected_txt_value"; then
-            echo "The exact GitHub ownership TXT value is not visible yet. No domain changes were made." >> "$GITHUB_STEP_SUMMARY"
-            echo "ready=false" >> "$GITHUB_OUTPUT"
-            exit 0
+          txt_ready=false
+          if printf '%s\n' "$txt_records" | grep -Fxq "$expected_txt_value"; then
+            txt_ready=true
+          else
+            {
+              echo "## DNS records still needed"
+              echo "Add this GitHub ownership proof in WorldNIC:"
+              echo "- TXT host: \`_github-pages-challenge-karakghori-arch\`"
+              echo "- TXT value: \`$expected_txt_value\`"
+            } >> "$GITHUB_STEP_SUMMARY"
           fi
 
           actual_ips="$(dig +short A ghori.com | sort -u)"
           expected_ips="$(printf '%s\n' 185.199.108.153 185.199.109.153 185.199.110.153 185.199.111.153 | sort -u)"
           if [ "$actual_ips" != "$expected_ips" ]; then
-            echo "The ownership TXT record is present, but ghori.com A records are not yet set to all four GitHub Pages addresses. No domain changes were made." >> "$GITHUB_STEP_SUMMARY"
-            echo "Observed A records:" >> "$GITHUB_STEP_SUMMARY"
-            printf '%s\n' "$actual_ips" >> "$GITHUB_STEP_SUMMARY"
+            {
+              echo "The apex (host \`@\`) must have these four A records:"
+              printf '%s\n' "$expected_ips" | sed 's/^/- \`&\`/'
+              echo "Observed apex A records:"
+              if [ -n "$actual_ips" ]; then
+                printf '%s\n' "$actual_ips" | sed 's/^/- \`&\`/'
+              else
+                echo "- None"
+              fi
+            } >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+          if [ "$txt_ready" != true ] || [ "$actual_ips" != "$expected_ips" ]; then
+            echo "No domain changes were made. Remove any conflicting apex A records; this workflow retries hourly." >> "$GITHUB_STEP_SUMMARY"
             echo "ready=false" >> "$GITHUB_OUTPUT"
             exit 0
           fi
