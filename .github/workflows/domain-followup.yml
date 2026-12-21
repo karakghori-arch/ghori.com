@@ -1,6 +1,11 @@
 name: Follow up ghori.com domain setup
 
 on:
+  push:
+    branches:
+      - main
+    paths:
+      - .github/workflows/domain-followup.yml
   schedule:
     - cron: '47 * * * *'
   workflow_dispatch:
@@ -24,9 +29,10 @@ jobs:
         run: |
           set -euo pipefail
           txt_name="_github-pages-challenge-karakghori-arch.ghori.com"
+          expected_txt_value="bf5397a33818c60084dec7dfdcb669"
           txt_records="$(dig +short TXT "$txt_name" | tr -d '"')"
-          if [ -z "$txt_records" ]; then
-            echo "The GitHub ownership TXT record is not visible yet. No domain changes were made." >> "$GITHUB_STEP_SUMMARY"
+          if ! printf '%s\n' "$txt_records" | grep -Fxq "$expected_txt_value"; then
+            echo "The exact GitHub ownership TXT value is not visible yet. No domain changes were made." >> "$GITHUB_STEP_SUMMARY"
             echo "ready=false" >> "$GITHUB_OUTPUT"
             exit 0
           fi
