@@ -8,6 +8,7 @@ Customer menu, online order requests, and a staff order desk for Karak Ghori.
 - Serve `build/` with any static web host. The customer app is at `/` and the staff desk is at `/staff/`.
 - GitHub Actions deploys the site to GitHub Pages when changes are pushed to `main`.
 - The Pages monitor checks customer and staff routes hourly. Review the Actions tab for monitor failures.
+- Staff can choose a local MP3 in the staff order desk for new-order alerts. The file is stored in that browser only (maximum 10 MB), so each staff device can choose its own sound.
 
 ## Online order setup
 

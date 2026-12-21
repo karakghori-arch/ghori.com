@@ -1,10 +1,11 @@
-const CACHE_NAME = 'karak-ghori-staff-v3';
+const CACHE_NAME = 'karak-ghori-staff-v4';
 const APP_FILES = [
   './',
   './index.html',
   './styles.css',
   './app.js',
   './contact-messages.js',
+  './notification-sound.js',
   './cloud-config.js',
   './manifest.webmanifest',
   './icon.svg',

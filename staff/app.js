@@ -10,6 +10,15 @@
   const connectionStatus = document.querySelector('#connection-status');
   const signoutButton = document.querySelector('#signout-button');
   const installButton = document.querySelector('#install-button');
+  const soundFileInput = document.querySelector('#notification-sound-file');
+  const soundEnabledToggle = document.querySelector('#notification-sound-enabled');
+  const soundPreviewButton = document.querySelector('#notification-sound-preview');
+  const soundRemoveButton = document.querySelector('#notification-sound-remove');
+  const soundStatus = document.querySelector('#notification-sound-status');
+  const notificationSound = window.KarakGhoriNotificationSound;
+  const soundPreferenceKey = 'karak-ghori-staff-notification-sound-enabled';
+  let notificationSoundEnabled = true;
+  let hasNotificationSound = false;
   let session = null;
   let pollTimer = null;
   let lastOrderIds = new Set();
@@ -89,7 +98,7 @@
     ordersView.hidden = false;
     signoutButton.hidden = false;
     loginError.hidden = true;
-    if (!pollTimer) pollTimer = window.setInterval(() => loadOrders(false), 12000);
+    if (!pollTimer) pollTimer = window.setInterval(() => loadOrders(true), 12000);
   }
 
   async function verifyStaffMembership() {
@@ -110,6 +119,36 @@
     orderList.replaceChildren();
   }
 
+  function updateNotificationSoundControls() {
+    soundPreviewButton.disabled = !hasNotificationSound;
+    soundRemoveButton.disabled = !hasNotificationSound;
+  }
+
+  function setNotificationSoundMessage(message, isError = false) {
+    soundStatus.textContent = message;
+    soundStatus.classList.toggle('notice-error', isError);
+  }
+
+  async function initializeNotificationSound() {
+    try {
+      notificationSoundEnabled = localStorage.getItem(soundPreferenceKey) !== 'false';
+    } catch (error) {
+      setNotificationSoundMessage('Could not load the saved sound preference.', true);
+      console.error('Staff notification sound preference could not be loaded:', error);
+    }
+    soundEnabledToggle.checked = notificationSoundEnabled;
+
+    try {
+      const savedName = await notificationSound.load();
+      hasNotificationSound = Boolean(savedName);
+      if (savedName) setNotificationSoundMessage(`Saved local sound: ${savedName}`);
+    } catch (error) {
+      setNotificationSoundMessage(`Custom sound storage is unavailable: ${error.message}`, true);
+      console.error('Staff notification sound could not be loaded:', error);
+    }
+    updateNotificationSoundControls();
+  }
+
   function displayDate(value) {
     const date = new Date(value);
     return Number.isNaN(date.getTime()) ? 'Unknown time' : date.toLocaleString();
@@ -121,8 +160,15 @@
 
   function renderOrders(orders, announceNew) {
     const currentIds = new Set(orders.map((order) => order.id));
-    if (announceNew && [...currentIds].some((id) => !lastOrderIds.has(id)) && lastOrderIds.size) {
+    const hasNewOrder = announceNew && lastOrderIds.size
+      && [...currentIds].some((id) => !lastOrderIds.has(id));
+    if (hasNewOrder) {
       connectionStatus.textContent = 'New customer order received.';
+      if (notificationSoundEnabled && hasNotificationSound) {
+        notificationSound.play().catch((error) => {
+          setNotificationSoundMessage(`Custom alert could not play: ${error.message}`, true);
+        });
+      }
       if ('Notification' in window && Notification.permission === 'granted') {
         new Notification('Karak Ghori: new order', { body: 'A new customer order has arrived.' });
       }
@@ -163,6 +209,51 @@
       connectionStatus.classList.add('notice-error');
     }
   }
+
+  soundFileInput.addEventListener('change', async () => {
+    const file = soundFileInput.files?.[0];
+    if (!file) return;
+    try {
+      const savedName = await notificationSound.save(file);
+      hasNotificationSound = true;
+      setNotificationSoundMessage(`Saved local sound: ${savedName}`);
+    } catch (error) {
+      setNotificationSoundMessage(error.message, true);
+    } finally {
+      soundFileInput.value = '';
+      updateNotificationSoundControls();
+    }
+  });
+  soundEnabledToggle.addEventListener('change', () => {
+    notificationSoundEnabled = soundEnabledToggle.checked;
+    try {
+      localStorage.setItem(soundPreferenceKey, String(notificationSoundEnabled));
+      setNotificationSoundMessage(notificationSoundEnabled ? 'Custom sound enabled for new orders.' : 'Custom sound disabled.');
+    } catch (error) {
+      setNotificationSoundMessage('The sound preference could not be saved in this browser.', true);
+      console.error('Staff notification sound preference could not be saved:', error);
+    }
+  });
+  soundPreviewButton.addEventListener('click', async () => {
+    try {
+      await notificationSound.play();
+      setNotificationSoundMessage('Preview started.');
+    } catch (error) {
+      setNotificationSoundMessage(`Custom alert could not play: ${error.message}`, true);
+    }
+  });
+  soundRemoveButton.addEventListener('click', async () => {
+    try {
+      await notificationSound.clear();
+      hasNotificationSound = false;
+      setNotificationSoundMessage('Custom notification sound removed.');
+    } catch (error) {
+      setNotificationSoundMessage(`Could not remove the custom sound: ${error.message}`, true);
+    } finally {
+      updateNotificationSoundControls();
+    }
+  });
+  void initializeNotificationSound();
 
   loginForm.addEventListener('submit', async (event) => {
     event.preventDefault();

@@ -5,13 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#08090b">
   <meta name="description" content="Karak Ghori staff order receiver">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self' https://*.supabase.co;">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; media-src 'self' blob:; connect-src 'self' https://*.supabase.co;">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
   <title>Karak Ghori · Staff Orders</title>
   <script defer src="cloud-config.js"></script>
   <script defer src="contact-messages.js"></script>
+  <script defer src="notification-sound.js"></script>
   <script defer src="app.js"></script>
 </head>
 <body>
@@ -43,6 +44,22 @@
         <button id="refresh-button" class="secondary-button" type="button">Refresh</button>
       </div>
       <p class="muted">Customer requests are not confirmed orders. Verify availability, prices, and any delivery charge with the customer.</p>
+      <section class="notification-settings" aria-labelledby="notification-sound-heading">
+        <div>
+          <h2 id="notification-sound-heading">New-order alert sound</h2>
+          <p class="muted">Choose an MP3 from this device. It is saved only in this browser (max 10 MB).</p>
+        </div>
+        <label for="notification-sound-file">Local MP3 file</label>
+        <input id="notification-sound-file" type="file" accept=".mp3,audio/mpeg">
+        <div class="notification-sound-actions">
+          <label class="sound-toggle"><input id="notification-sound-enabled" type="checkbox" checked> Play sound for new orders</label>
+          <div>
+            <button id="notification-sound-preview" class="secondary-button" type="button" disabled>Preview</button>
+            <button id="notification-sound-remove" class="secondary-button" type="button" disabled>Remove</button>
+          </div>
+        </div>
+        <p id="notification-sound-status" class="notice" role="status" aria-live="polite"></p>
+      </section>
       <p id="connection-status" class="notice" role="status" aria-live="polite"></p>
       <div id="order-list" class="order-list" aria-live="polite"></div>
     </section>
